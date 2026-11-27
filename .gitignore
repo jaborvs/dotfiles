@@ -1,0 +1,2 @@
+# omp holds this while it rewrites config.yml
+home/.omp/agent/config.yml.lock

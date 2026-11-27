@@ -1,8 +1,8 @@
-setupVersion: 2
+setupVersion: 3
 theme:
-  dark: midcentury-dark
+  dark: gruber-darker
 colorBlindMode: false
-symbolPreset: unicode
+symbolPreset: nerd
 statusLine:
   preset: custom
   separator: pipe
@@ -84,4 +84,9 @@ lsp:
 dev:
   autoqaConsent: granted
 claudeResets:
-  autoRedeem: "yes"
+  autoRedeem5h: "yes"
+  autoRedeemWeekly: "yes"
+title:
+  icons: boring
+update:
+  auto: true

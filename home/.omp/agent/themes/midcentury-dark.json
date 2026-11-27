@@ -96,7 +96,8 @@
     "statusLineUntracked": "redBright",
     "statusLineOutput": "fgDim",
     "statusLineCost": "fgDim",
-    "statusLineSubagents": "fgDim"
+    "statusLineSubagents": "fgDim",
+    "btwMode": "borderColor"
   },
   "symbols": {
     "overrides": {
