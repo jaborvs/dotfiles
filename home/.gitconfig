@@ -10,3 +10,5 @@
 	editor = nvim
 [init]
 	defaultBranch = main
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers
