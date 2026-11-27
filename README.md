@@ -32,6 +32,7 @@ Critical alerts and the terminal use muted tones in the same spirit, such as `#c
 | Editor | Neovim 0.12 with lazy.nvim |
 | Audio | PipeWire and WirePlumber, with a filter chain for a Blue Snowball mic |
 | 2FA | [totp](https://github.com/jaborvs/totp): codes from age files unlocked by a YubiKey. It has its own repo; the installer clones it next to this one and links `~/.local/bin/totp` to it. |
+| YubiKey | `yk-unblock` re-enables the fingerprint after three failed reads by asking for the FIDO PIN once; `yk-unblock --status` shows the attempts left. |
 | Coding agent | omp: config, theme, extensions and skills |
 | Font | JetBrainsMono Nerd Font |
 | Icons and GTK | Papirus icons, Yaru GTK theme (dark, brown accent) |

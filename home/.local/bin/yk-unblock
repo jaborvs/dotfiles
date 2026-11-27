@@ -1,0 +1,62 @@
+#!/usr/bin/env -S uv run -q --script
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["fido2==2.2.1"]
+# ///
+"""yk-unblock [--status]: re-enable the YubiKey Bio fingerprint.
+
+Three failed fingerprint reads block it. From then on ssh and git signing fail
+(sign_and_send_pubkey: signing failed ... invalid format) until the FIDO PIN is
+entered once, which resets the fingerprint attempts (CTAP 2.1).
+--status only shows the remaining PIN and fingerprint attempts.
+"""
+import sys
+from getpass import getpass
+
+from fido2.ctap import CtapError
+from fido2.ctap2 import Ctap2, ClientPin
+from fido2.hid import CtapHidDevice
+
+
+def fail(msg):
+    print(f"yk-unblock: {msg}", file=sys.stderr)
+    sys.exit(1)
+
+
+dev = next(CtapHidDevice.list_devices(), None)
+if dev is None:
+    fail("no encuentro ninguna YubiKey")
+ctap = Ctap2(dev)
+if not ctap.info.options.get("bioEnroll"):
+    fail(f"{dev.product_name} no tiene huella; no hay nada que desbloquear")
+if not ctap.info.options.get("clientPin"):
+    fail("la llave no tiene PIN FIDO configurado")
+
+pin_api = ClientPin(ctap)
+pin_left = pin_api.get_pin_retries()[0]
+uv_left = pin_api.get_uv_retries()
+print(f"Intentos restantes: PIN {pin_left}, huella {uv_left}")
+if "--status" in sys.argv[1:]:
+    sys.exit(0)
+if pin_left == 0:
+    fail("el PIN está bloqueado; solo se recupera con un reset FIDO, que borra las claves de la llave")
+if pin_left <= 3:
+    print(f"Ojo: quedan {pin_left} intentos de PIN; al llegar a 0 hay que resetear la llave.")
+
+try:
+    # Any successful PIN check resets the fingerprint attempts; the bio-enroll permission
+    # is the one that needs no relying party.
+    pin_api.get_pin_token(getpass("PIN FIDO: "), ClientPin.PERMISSION.BIO_ENROLL)
+except CtapError as e:
+    if e.code == CtapError.ERR.PIN_INVALID:
+        fail(f"PIN incorrecto; quedan {pin_api.get_pin_retries()[0]} intentos")
+    if e.code == CtapError.ERR.PIN_AUTH_BLOCKED:
+        fail("demasiados PIN incorrectos seguidos; desenchufa y vuelve a enchufar la llave")
+    if e.code == CtapError.ERR.PIN_BLOCKED:
+        fail("el PIN está bloqueado; solo se recupera con un reset FIDO, que borra las claves de la llave")
+    raise
+except (KeyboardInterrupt, EOFError):
+    print()
+    sys.exit(130)
+
+print(f"Desbloqueada: huella {pin_api.get_uv_retries()} intentos")
