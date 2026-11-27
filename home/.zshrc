@@ -48,6 +48,8 @@ export VIRTUAL_ENV_DISABLE_PROMPT=1
 
 # --- Load custom aliases (must be after oh-my-zsh to override) ---
 source ~/zsh_aliases.zsh
+# Work-only functions (clients, hosts) live outside the public repo.
+[ -f ~/.config/zsh/work.zsh ] && source ~/.config/zsh/work.zsh
 . "$HOME/.local/share/../bin/env"
 export PATH="$HOME/.local/bin:$PATH"
 
