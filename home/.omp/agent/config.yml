@@ -3,6 +3,13 @@ theme:
   dark: gruber-darker
 colorBlindMode: false
 symbolPreset: nerd
+# pi-superpowers-plus 0.4.1 (last release, Feb 2026) ships pi-era extensions that import
+# @mariozechner/pi-tui, which omp dropped. omp's own todo and task tools cover them;
+# the plugin's skills keep loading.
+disabledExtensions:
+  - extension-module:plan-tracker
+  - extension-module:workflow-monitor
+  - extension-module:subagent
 statusLine:
   preset: custom
   separator: pipe
