@@ -103,6 +103,8 @@
   },
   "symbols": {
     "overrides": {
+      "sep.pipe": "·",
+      "icon.context": "\udb80\ude9a",
       "boxRound.bottomLeft": "└",
       "boxRound.bottomRight": "┘",
       "boxRound.topLeft": "┌",
