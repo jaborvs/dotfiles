@@ -41,6 +41,20 @@ SAVEHIST=100000000
 # Don't save commands that start with a space (good for passwords/secrets)
 setopt HIST_IGNORE_SPACE
 
+# --- Terminal title ---
+# Oh My Zsh's title is off (see above). Show the directory while idle, with
+# only the last two parts when it is deep, and the command while it runs.
+# Programs that set their own title (omp, nvim) override it until they exit.
+autoload -Uz add-zsh-hook
+_title_idle() { print -Pn '\e]2;%(4~|…/%2~|%~)\a' }
+_title_cmd() {
+  local cmd=${1//[[:cntrl:]]/ }
+  (( ${#cmd} > 60 )) && cmd="${cmd[1,59]}…"
+  print -rn -- $'\e]2;'"$cmd"$'\a'
+}
+add-zsh-hook precmd _title_idle
+add-zsh-hook preexec _title_cmd
+
 # --- Editor ---
 export EDITOR=nvim
 export SYSTEMD_EDITOR=vim
