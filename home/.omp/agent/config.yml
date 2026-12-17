@@ -38,8 +38,18 @@ tui:
   # which lost parts of long replies in inline mode.
   screen: fullscreen
 display:
-  showTokenUsage: true
   shimmer: classic
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate
 composer:
   shape: field
 defaultThinkingLevel: medium
