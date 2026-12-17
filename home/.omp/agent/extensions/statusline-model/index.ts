@@ -27,7 +27,7 @@ const POLL_MS = 1000;
 // foreground, matching every other separator) and the green is embedded here,
 // around the name only. It never reaches the system prompt: that path formats
 // `provider/id` itself and ignores `name`.
-const MODEL_FG = "\u001b[38;2;135;154;57m"; // #879A39 — theme var `greenBright`
+const MODEL_FG = "\u001b[38;2;115;217;54m"; // #73D936 — theme var `greenBright`
 const RESET_FG = "\u001b[39m";
 
 type MutableModel = { provider?: string; id?: string; name?: string };

@@ -57,12 +57,12 @@ bar {
     icon_theme $icon_theme
 
     colors {
-        statusline $fg
-        background $bg
-        #                   border  bg      text
-        focused_workspace   $accent $accent $bg
-        inactive_workspace  $bg     $bg     $fg
-        urgent_workspace    $bg     $bg     $fg
+        statusline $gd_fg
+        background $gd_bg
+        #                   border     bg         text
+        focused_workspace   $gd_accent $gd_accent $gd_bg
+        inactive_workspace  $gd_bg     $gd_bg     $gd_fg
+        urgent_workspace    $gd_red    $gd_red    $gd_bg
     }
 }
 
@@ -76,14 +76,7 @@ default_floating_border pixel 1
 titlebar_padding 10 3
 titlebar_border_thickness 1
 
-client.background       $bg
-
-# class                 border       backgr.  text    indicator child_border
-client.focused          $accent      $bg_alt  $fg     $accent   $accent
-client.focused_inactive $border_gray $bg_alt  $fg     $border_gray $border_gray
-client.unfocused        $border_gray $bg_alt  $fg     $border_gray $border_gray
-client.urgent           $bg_alt      $bg_alt  $fg     $bg_alt   $bg_alt
-client.placeholder      $bg_alt      $bg_alt  $fg     $bg_alt   $bg_alt
+# Window colours come from the theme included in settings.
 
 ### Autostart #################################################################
 

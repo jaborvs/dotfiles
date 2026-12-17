@@ -12,7 +12,7 @@ content = content.replace(
     '(fe_l2.height / 2 - fe_l2.descent) + arc_radius / 3.5f - 3.0f;'
 )
 
-# Patch 2: date brackets white, date content in accent #afa193
+# Patch 2: date brackets in the text colour, date content in the Gruber Darker accent #ffdd33
 old = '\t\t\tcairo_move_to(cairo, x_l2, y_l2);\n\t\t\tcairo_show_text(cairo, text_l2);'
 
 null_term = 'inner[inner_len] = ' + chr(39) + chr(92) + chr(48) + chr(39) + ';'
@@ -31,17 +31,17 @@ new = '\n'.join([
     '\t\t\t\t\t' + null_term,
     '\t\t\t\t\tsnprintf(suffix, sizeof(suffix), " ]");',
     '\t\t\t\t\tcairo_show_text(cairo, prefix);',
-    '\t\t\t\t\tcairo_set_source_u32(cairo, 0xafa193ff);',
+    '\t\t\t\t\tcairo_set_source_u32(cairo, 0xffdd33ff);',
     '\t\t\t\t\tcairo_show_text(cairo, inner);',
     '\t\t\t\t\tcairo_set_source_u32(cairo, state->args.colors.text.input);',
     '\t\t\t\t\tcairo_show_text(cairo, suffix);',
     '\t\t\t\t} else {',
-    '\t\t\t\t\tcairo_set_source_u32(cairo, 0xafa193ff);',
+    '\t\t\t\t\tcairo_set_source_u32(cairo, 0xffdd33ff);',
     '\t\t\t\t\tcairo_show_text(cairo, text_l2);',
     '\t\t\t\t\tcairo_set_source_u32(cairo, state->args.colors.text.input);',
     '\t\t\t\t}',
     '\t\t\t} else {',
-    '\t\t\t\tcairo_set_source_u32(cairo, 0xafa193ff);',
+    '\t\t\t\tcairo_set_source_u32(cairo, 0xffdd33ff);',
     '\t\t\t\tcairo_show_text(cairo, text_l2);',
     '\t\t\t\tcairo_set_source_u32(cairo, state->args.colors.text.input);',
     '\t\t\t}',

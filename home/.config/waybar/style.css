@@ -1,7 +1,5 @@
-@define-color accent #afa193;
-@define-color fg #f6f1ea;
-@define-color bg #101010;
-@define-color bg-alt #252525;
+/* Colours: Gruber Darker, from the jaborvs/gruber-darker-waybar submodule */
+@import "themes/gruber-darker.css";
 
 * {
     font-size: 10px;

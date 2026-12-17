@@ -16,4 +16,4 @@ configuration {
     matching: "fuzzy";
 }
 
-@theme "themes/minimal.rasi"
+@theme "themes/gruber-darker.rasi"

@@ -1,22 +1,22 @@
-# Midcentury Dark
+# Gruber Darker desktop
 
 ![Desktop screenshot](images/screenshot.png)
 
-A minimal Sway desktop for Ubuntu 26.04 with a warm, dark palette and sharp corners, plus the tools I use every day around it.
+A minimal Sway desktop for Ubuntu 26.04 with the Gruber Darker palette and sharp corners, plus the tools I use every day around it.
 
 ## Palette
 
-Deep blacks and grays with an earthy accent, easy on the eyes and still clear about what's active.
+Every component uses the palette of [gruber-darker.nvim](https://github.com/blazkowolf/gruber-darker.nvim), so the terminal, the editor, the bar and the agent look the same.
 
-| Element | Color | Hex |
+| Element | Name in gruber-darker.nvim | Hex |
 |---|---|---|
-| Background | Deep Onyx | `#101010` |
-| Background (raised) | Raised Gray | `#252525` |
-| Borders | Subtle Outline | `#303030` |
-| Foreground | Warm White | `#f6f1ea` |
-| Accent | Midcentury Wood | `#afa193` |
-
-Critical alerts and the terminal use muted tones in the same spirit, such as `#cc6666` for red and `#d8a657` for gold.
+| Background | `bg` | `#181818` |
+| Background (raised) | `bg+1` | `#282828` |
+| Borders | `bg+2` | `#453d41` |
+| Foreground | `fg` | `#e4e4e4` |
+| Muted text | `niagara-1` | `#565f73` |
+| Accent | `yellow` | `#ffdd33` |
+| Alerts | `red` | `#f43841` |
 
 ## Components
 
@@ -55,7 +55,7 @@ Run it as your normal user. It calls `sudo` where it needs to, and every step ca
 
 The dependencies are apt packages, the Chrome, Tailscale, NodeSource and HashiCorp apt repos, a few snaps, swaylock-effects and Oh My Zsh. Neovim, LuaLS, StyLua, shfmt, tree-sitter, uv, omp and context-mode go to `~/.local`. Every download is pinned to a version and checked against its SHA-256. totp is cloned into `../totp` and installed with its own `install.sh --link`, which also brings age-plugin-fido2-hmac.
 
-Deploying first fetches the theme submodules under `themes/`: [gruber-darker-foot](https://github.com/jaborvs/gruber-darker-foot), [gruber-darker-omp](https://github.com/jaborvs/gruber-darker-omp) and [gruber-minimal-obsidian](https://github.com/jaborvs/gruber-minimal-obsidian). Then it links everything under `home/` into `~` with [GNU Stow](https://www.gnu.org/software/stow/), file by file (`--no-folding`). The foot and omp themes are symlinks into the submodules. Files already in the way are moved to `~/.dotfiles-backup-<date>/` first. Then it copies the Obsidian theme into each vault under `~/Vaults/`, applies the GTK theme and enables the filter-chain user service.
+Deploying first fetches the theme submodules under `themes/`: [gruber-darker-foot](https://github.com/jaborvs/gruber-darker-foot), [gruber-darker-omp](https://github.com/jaborvs/gruber-darker-omp), [gruber-darker-sway](https://github.com/jaborvs/gruber-darker-sway), [gruber-darker-waybar](https://github.com/jaborvs/gruber-darker-waybar), [gruber-darker-mako](https://github.com/jaborvs/gruber-darker-mako), [gruber-darker-rofi](https://github.com/jaborvs/gruber-darker-rofi), [gruber-darker-swaylock](https://github.com/jaborvs/gruber-darker-swaylock) and [gruber-minimal-obsidian](https://github.com/jaborvs/gruber-minimal-obsidian). Then it links everything under `home/` into `~` with [GNU Stow](https://www.gnu.org/software/stow/), file by file (`--no-folding`). The foot, omp, sway, Waybar, mako, rofi and swaylock themes are symlinks into the submodules. Files already in the way are moved to `~/.dotfiles-backup-<date>/` first. Then it copies the Obsidian theme into each vault under `~/Vaults/`, applies the GTK theme and enables the filter-chain user service.
 
 ## Layout
 

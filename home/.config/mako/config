@@ -1,9 +1,9 @@
 ### Global Settings ###########################################################
+# Colours: Gruber Darker, from the jaborvs/gruber-darker-mako submodule.
+# It also sets the low and high urgency colours.
+include=~/.config/mako/themes/gruber-darker
+
 font=JetBrainsMono Nerd Font 10
-background-color=#101010
-text-color=#f6f1ea
-border-color=#303030
-progress-color=over #afa193
 
 # Layout
 anchor=top-right
@@ -29,22 +29,13 @@ on-button-right=exec ~/.config/mako/scripts/snooze.sh "$id"
 
 ### Urgency Levels & Overrides ################################################
 
-# Low Urgency
-# Uses your accent color for the text to make it subtle
-[urgency=low]
-border-color=#303030
-text-color=#afa193
-
-# High Urgency (Critical battery, system errors)
-# Uses a new, muted red so it stands out but isn't blinding
+# High urgency (critical battery, system errors) stays until dismissed
 [urgency=high]
-border-color=#cc6666
 default-timeout=0
 
-# Custom Matching (Example: Scripts or Logs)
-# Uses a muted gold for specific app names or summaries
+# Scripts and logs: brown border, as the nvim brown
 [summary~="log-.*"]
-border-color=#d8a657
+border-color=#cc8c3c
 
 # Calendar reminders (Chrome): live "mm:ss ago" counter + re-remind if dismissed early
 # see scripts/reminder.sh

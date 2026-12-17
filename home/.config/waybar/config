@@ -21,7 +21,7 @@
 
     "sway/workspaces": {
         "disable-scroll": true,
-        "format": "<span color='#252525'>[ </span>{icon}{name}<span color='#252525'> ]</span>",
+        "format": "<span color='#453d41'>[ </span>{icon}{name}<span color='#453d41'> ]</span>",
         "format-icons": {
             "default": "",
             "urgent": "!",
@@ -34,28 +34,28 @@
     },
 
     "cpu": {
-        "format": "<span color='#252525'>[ </span><span color='#afa193'><b>cpu:</b></span> {usage}%",
+        "format": "<span color='#453d41'>[ </span><span color='#ffdd33'><b>cpu:</b></span> {usage}%",
         "interval": 5
     },
 
     "memory": {
-        "format": "<span color='#252525'> / </span><span color='#afa193'><b>mem:</b></span> {percentage}%",
+        "format": "<span color='#453d41'> / </span><span color='#ffdd33'><b>mem:</b></span> {percentage}%",
         "interval": 5
     },
 
     "disk": {
-        "format": "<span color='#252525'> / </span><span color='#afa193'><b>dsk:</b></span> {percentage_used}%",
+        "format": "<span color='#453d41'> / </span><span color='#ffdd33'><b>dsk:</b></span> {percentage_used}%",
         "interval": 20,
         "path": "/"
     },
 
     "temperature": {
-        "format": "<span color='#252525'> / </span><span color='#afa193'><b>tmp:</b></span> {temperatureC}°C",
+        "format": "<span color='#453d41'> / </span><span color='#ffdd33'><b>tmp:</b></span> {temperatureC}°C",
         "interval": 5
     },
 
     "custom/volume": {
-        "format": "<span color='#252525'> / </span><span color='#afa193'><b>vol:</b></span> {}",
+        "format": "<span color='#453d41'> / </span><span color='#ffdd33'><b>vol:</b></span> {}",
         "exec": "~/.config/waybar/scripts/volume-watch.py",
         "restart-interval": 2,
         "on-scroll-up": "~/.config/sway/scripts/volume.sh up",
@@ -64,40 +64,40 @@
     },
     
     "backlight": {
-        "format": "<span color='#252525'> / </span><span color='#afa193'><b>bri:</b></span> {percent}%",
+        "format": "<span color='#453d41'> / </span><span color='#ffdd33'><b>bri:</b></span> {percent}%",
         "tooltip": false
     },
 
     "network": {
-        "format-wifi": "<span color='#252525'> / </span><span color='#afa193'><b>wif:</b></span> {bandwidthDownBytes}",
-        "format-ethernet": "<span color='#252525'> / </span><span color='#afa193'><b>eth:</b></span> up",
-        "format-disconnected": "<span color='#252525'> / </span><span color='#afa193'><b>net:</b></span> down",
+        "format-wifi": "<span color='#453d41'> / </span><span color='#ffdd33'><b>wif:</b></span> {bandwidthDownBytes}",
+        "format-ethernet": "<span color='#453d41'> / </span><span color='#ffdd33'><b>eth:</b></span> up",
+        "format-disconnected": "<span color='#453d41'> / </span><span color='#ffdd33'><b>net:</b></span> down",
         "tooltip": false
     },
 
     "battery": {
-        "format": "<span color='#252525'> / </span><span color='#afa193'><b>bat:</b></span> {capacity}%",
-        "format-charging": "<span color='#252525'> / </span><span color='#afa193'><b>pwr:</b></span> {capacity}%",
-        "format-plugged": "<span color='#252525'> / </span><span color='#afa193'><b>pwr:</b></span> {capacity}%",
-        "format-not-charging": "<span color='#252525'> / </span><span color='#afa193'><b>pwr:</b></span> {capacity}%",
-        "format-full": "<span color='#252525'> / </span><span color='#afa193'><b>pwr:</b></span> {capacity}%",
+        "format": "<span color='#453d41'> / </span><span color='#ffdd33'><b>bat:</b></span> {capacity}%",
+        "format-charging": "<span color='#453d41'> / </span><span color='#ffdd33'><b>pwr:</b></span> {capacity}%",
+        "format-plugged": "<span color='#453d41'> / </span><span color='#ffdd33'><b>pwr:</b></span> {capacity}%",
+        "format-not-charging": "<span color='#453d41'> / </span><span color='#ffdd33'><b>pwr:</b></span> {capacity}%",
+        "format-full": "<span color='#453d41'> / </span><span color='#ffdd33'><b>pwr:</b></span> {capacity}%",
         "tooltip": false,
         "interval": 1
     },
 
     "sway/language": {
-        "format": "<span color='#252525'> / </span><span color='#afa193'><b>key:</b></span> {short}{variant}<span color='#252525'> ] </span>",
+        "format": "<span color='#453d41'> / </span><span color='#ffdd33'><b>key:</b></span> {short}{variant}<span color='#453d41'> ] </span>",
         "tooltip": false
     },
 
     "custom/power": {
-        "format": "<span color='#afa193'><b>⏻</b></span>",
+        "format": "<span color='#ffdd33'><b>⏻</b></span>",
         "tooltip": false,
         "on-click": "swaynag -t warning -m 'Shutdown the system?' -B 'Yes, shutdown' 'systemctl poweroff' -B 'Cancel' ''"
     },
 
     "custom/pomodoro": {
-        "format": "<span color='#252525'> / </span>{}<span color='#252525'> ] / </span>",
+        "format": "<span color='#453d41'> / </span>{}<span color='#453d41'> ] / </span>",
         "return-type": "json",
         "exec": "~/.local/bin/waybar-module-pomodoro --no-icons --no-work-icons --persist",
         "on-click": "~/.local/bin/waybar-module-pomodoro toggle",
@@ -105,8 +105,8 @@
     },
 
     "custom/clock": {
-        "format": "<span color='#252525'>[ </span>{}",
-        "exec": "date +'%H:%M|%A, %b %d' | awk -F'|' '{print $1 \" <span color=\\\"#afa193\\\">\" tolower($2) \"</span>\"}'",
+        "format": "<span color='#453d41'>[ </span>{}",
+        "exec": "date +'%H:%M|%A, %b %d' | awk -F'|' '{print $1 \" <span color=\\\"#ffdd33\\\">\" tolower($2) \"</span>\"}'",
         "interval": 3
     },
     

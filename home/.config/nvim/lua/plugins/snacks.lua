@@ -124,11 +124,11 @@ return {
       vim.api.nvim_create_autocmd("ColorScheme", {
         pattern = "*",
         callback = function()
-          local beige_hl = { fg = "#ccac93", link = nil }
+          local brown_hl = { fg = "#cc8c3c", link = nil }
           local purple_hl = { fg = "#9e95c7", link = nil }
-          vim.api.nvim_set_hl(0, "SnacksPickerDir", beige_hl)
-          vim.api.nvim_set_hl(0, "SnacksPickerPathHidden", beige_hl)
-          vim.api.nvim_set_hl(0, "SnacksPickerComment", beige_hl)
+          vim.api.nvim_set_hl(0, "SnacksPickerDir", brown_hl)
+          vim.api.nvim_set_hl(0, "SnacksPickerPathHidden", brown_hl)
+          vim.api.nvim_set_hl(0, "SnacksPickerComment", brown_hl)
           vim.api.nvim_set_hl(0, "SnacksPickerRow", purple_hl)
           vim.api.nvim_set_hl(0, "SnacksPickerCol", purple_hl)
         end,

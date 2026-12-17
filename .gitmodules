@@ -7,3 +7,18 @@
 [submodule "themes/gruber-minimal-obsidian"]
 	path = themes/gruber-minimal-obsidian
 	url = https://github.com/jaborvs/gruber-minimal-obsidian.git
+[submodule "themes/gruber-darker-sway"]
+	path = themes/gruber-darker-sway
+	url = https://github.com/jaborvs/gruber-darker-sway.git
+[submodule "themes/gruber-darker-waybar"]
+	path = themes/gruber-darker-waybar
+	url = https://github.com/jaborvs/gruber-darker-waybar.git
+[submodule "themes/gruber-darker-mako"]
+	path = themes/gruber-darker-mako
+	url = https://github.com/jaborvs/gruber-darker-mako.git
+[submodule "themes/gruber-darker-rofi"]
+	path = themes/gruber-darker-rofi
+	url = https://github.com/jaborvs/gruber-darker-rofi.git
+[submodule "themes/gruber-darker-swaylock"]
+	path = themes/gruber-darker-swaylock
+	url = https://github.com/jaborvs/gruber-darker-swaylock.git

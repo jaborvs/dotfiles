@@ -9,12 +9,9 @@ set $menu 'rofi -show drun'
 # Web browser
 set $web 'flatpak run io.gitlab.librewolf-community'
 
-# Colors
-set $accent #afa193
-set $bg #101010
-set $bg_alt #252525
-set $fg #f6f1ea
-set $border_gray #303030
+# Colors: Gruber Darker, from the jaborvs/gruber-darker-sway submodule.
+# Sets the $gd_* variables and the window border colours.
+include ~/.config/sway/themes/gruber-darker.conf
 
 # GTK theme settings
 set $icon_theme "Papirus-Dark"
