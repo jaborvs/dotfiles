@@ -34,6 +34,9 @@ statusLine:
       showUntracked: false
 tui:
   textSizing: false
+  # omp keeps the transcript itself instead of relying on foot's scrollback,
+  # which lost parts of long replies in inline mode.
+  screen: fullscreen
 display:
   showTokenUsage: true
   shimmer: classic
