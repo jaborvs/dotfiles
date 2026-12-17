@@ -1,0 +1,174 @@
+/*
+ * Gruber Minimal
+ * Flat, square, monospace Obsidian theme on the Gruber Darker palette of
+ * blazkowolf/gruber-darker.nvim, to match nvim, foot and omp.
+ * Dark only: the light mode keeps Obsidian's default.
+ */
+
+.theme-dark {
+  /* Gruber Darker palette */
+  --gd-fg: #e4e4e4;
+  --gd-fg-1: #f4f4ff;
+  --gd-white: #ffffff;
+  --gd-bg-1: #101010;
+  --gd-bg: #181818;
+  --gd-bg-1p: #282828;
+  --gd-bg-2: #453d41;
+  --gd-bg-3: #484848;
+  --gd-bg-4: #52494e;
+  --gd-red: #f43841;
+  --gd-red-1: #ff4f58;
+  --gd-green: #73d936;
+  --gd-yellow: #ffdd33;
+  --gd-brown: #cc8c3c;
+  --gd-quartz: #95a99f;
+  --gd-niagara-2: #303540;
+  --gd-niagara-1: #565f73;
+  --gd-niagara: #96a6c8;
+  --gd-wisteria: #9e95c7;
+
+  /* Base scale */
+  --color-base-00: var(--gd-bg-1);
+  --color-base-05: var(--gd-bg-1);
+  --color-base-10: var(--gd-bg);
+  --color-base-20: var(--gd-bg);
+  --color-base-25: var(--gd-bg-1p);
+  --color-base-30: var(--gd-bg-1p);
+  --color-base-35: var(--gd-bg-3);
+  --color-base-40: var(--gd-bg-4);
+  --color-base-50: var(--gd-niagara-1);
+  --color-base-60: var(--gd-quartz);
+  --color-base-70: var(--gd-fg);
+  --color-base-100: var(--gd-white);
+
+  /* Named colours used by callouts, graph and plugins */
+  --color-red: var(--gd-red);
+  --color-orange: var(--gd-brown);
+  --color-yellow: var(--gd-yellow);
+  --color-green: var(--gd-green);
+  --color-cyan: var(--gd-quartz);
+  --color-blue: var(--gd-niagara);
+  --color-purple: var(--gd-wisteria);
+  --color-pink: var(--gd-wisteria);
+  --color-red-rgb: 244, 56, 65;
+  --color-orange-rgb: 204, 140, 60;
+  --color-yellow-rgb: 255, 221, 51;
+  --color-green-rgb: 115, 217, 54;
+  --color-cyan-rgb: 149, 169, 159;
+  --color-blue-rgb: 150, 166, 200;
+  --color-purple-rgb: 158, 149, 199;
+  --color-pink-rgb: 158, 149, 199;
+
+  /* Accent: the nvim and omp yellow. Overrides the accent colour setting. */
+  --color-accent: var(--gd-yellow);
+  --color-accent-1: var(--gd-yellow);
+  --color-accent-2: var(--gd-yellow);
+  --text-accent: var(--gd-yellow);
+  --text-accent-hover: var(--gd-white);
+  --text-on-accent: var(--gd-bg);
+  --interactive-accent: var(--gd-yellow);
+  --interactive-accent-hover: var(--gd-yellow);
+
+  /* Surfaces: sidebars one step darker than the note, as waybar is */
+  --background-primary: var(--gd-bg);
+  --background-primary-alt: var(--gd-bg);
+  --background-secondary: var(--gd-bg-1);
+  --background-secondary-alt: var(--gd-bg-1);
+  --background-modifier-border: var(--gd-bg-1p);
+  --background-modifier-border-hover: var(--gd-bg-4);
+  --background-modifier-border-focus: var(--gd-yellow);
+  --background-modifier-hover: var(--gd-bg-1p);
+  --background-modifier-active-hover: var(--gd-bg-2);
+  --titlebar-background: var(--gd-bg-1);
+  --titlebar-background-focused: var(--gd-bg-1);
+  --tab-container-background: var(--gd-bg-1);
+  --ribbon-background: var(--gd-bg-1);
+  --ribbon-background-collapsed: var(--gd-bg-1);
+  --divider-color: var(--gd-bg-1p);
+  --nav-item-background-active: var(--gd-bg-2);
+
+  /* Text */
+  --text-normal: var(--gd-fg);
+  --text-muted: var(--gd-quartz);
+  --text-faint: var(--gd-niagara-1);
+  --text-selection: var(--gd-bg-2);
+  --caret-color: var(--gd-yellow);
+
+  /* Markdown, following the omp colourful Markdown hues */
+  --h1-color: var(--gd-yellow);
+  --h2-color: var(--gd-yellow);
+  --h3-color: var(--gd-niagara);
+  --h4-color: var(--gd-niagara);
+  --h5-color: var(--gd-quartz);
+  --h6-color: var(--gd-quartz);
+  --bold-color: var(--gd-fg-1);
+  --italic-color: var(--gd-fg);
+  --link-color: var(--gd-niagara);
+  --link-color-hover: var(--gd-white);
+  --link-external-color: var(--gd-niagara);
+  --link-external-color-hover: var(--gd-white);
+  --link-unresolved-color: var(--gd-niagara-1);
+  --tag-color: var(--gd-quartz);
+  --tag-color-hover: var(--gd-yellow);
+  --tag-background: transparent;
+  --tag-background-hover: transparent;
+  --blockquote-border-color: var(--gd-bg-4);
+  --hr-color: var(--gd-bg-1p);
+  --checkbox-color: var(--gd-yellow);
+  --checkbox-color-hover: var(--gd-yellow);
+  --checkbox-border-color: var(--gd-niagara-1);
+  --checkbox-marker-color: var(--gd-bg);
+  --table-border-color: var(--gd-bg-1p);
+
+  /* Code, as the nvim syntax groups */
+  --code-background: var(--gd-bg-1);
+  --code-normal: var(--gd-fg);
+  --code-comment: var(--gd-brown);
+  --code-keyword: var(--gd-yellow);
+  --code-string: var(--gd-green);
+  --code-function: var(--gd-niagara);
+  --code-value: var(--gd-wisteria);
+  --code-property: var(--gd-niagara);
+  --code-tag: var(--gd-yellow);
+  --code-operator: var(--gd-fg);
+  --code-punctuation: var(--gd-quartz);
+  --code-important: var(--gd-red-1);
+}
+
+/* Shape and type, both modes: square, flat, monospace like the terminal */
+body {
+  --font-interface-theme: "JetBrainsMono Nerd Font", monospace;
+  --font-text-theme: "JetBrainsMono Nerd Font", monospace;
+  --font-monospace-theme: "JetBrainsMono Nerd Font", monospace;
+  --radius-s: 0;
+  --radius-m: 0;
+  --radius-l: 0;
+  --radius-xl: 0;
+  --tab-radius-active: 0;
+  --checkbox-radius: 0;
+  --shadow-s: none;
+  --shadow-l: none;
+  --modal-border-width: 1px;
+  --prompt-border-width: 1px;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 600;
+  --h1-size: 1.4em;
+  --h2-size: 1.25em;
+  --h3-size: 1.1em;
+  --h4-size: 1em;
+  --h5-size: 1em;
+  --h6-size: 1em;
+}
+
+/* Inline code in green, as in omp */
+.theme-dark .cm-s-obsidian span.cm-inline-code,
+.theme-dark .markdown-rendered :not(pre) > code {
+  color: var(--gd-green);
+}
+
+/* Table headers in yellow, as in omp */
+.theme-dark .markdown-rendered th,
+.theme-dark .cm-table-widget th {
+  color: var(--gd-yellow);
+}
