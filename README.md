@@ -81,4 +81,4 @@ OpenDev gets its own passphrase-protected key for now. `review.opendev.org` runs
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Two parts are excluded. The wallpaper `images/frame_106.png` is someone else's work, so this license doesn't cover it. The humanizer skill in `home/.omp/agent/skills/humanizer` keeps its own MIT license, copyright Siqi Chen.
+MIT, see [LICENSE](LICENSE). One part is excluded: the humanizer skill in `home/.omp/agent/skills/humanizer` keeps its own MIT license, copyright Siqi Chen.
