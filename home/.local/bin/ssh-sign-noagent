@@ -1,0 +1,7 @@
+#!/bin/sh
+# git signing program: ssh-keygen without the session agent.
+# gcr-ssh-agent preloads ~/.ssh keys and its FIDO signing times out
+# ("agent refused operation"), so talk to the YubiKey directly,
+# matching IdentityAgent none in ~/.ssh/config.
+unset SSH_AUTH_SOCK
+exec ssh-keygen "$@"
