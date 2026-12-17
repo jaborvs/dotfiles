@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Midcentury Dark installer for Ubuntu 26.04 (x86_64).
+# Gruber Darker installer for Ubuntu 26.04 (x86_64).
 #   1) deps:   apt packages, third-party apt repos, snaps, pinned user binaries
 #   2) deploy: symlink home/ into $HOME with GNU stow, plus wallpaper, GTK theme, user services
 # Run as your normal user; sudo is called where needed. Every step is idempotent.
@@ -11,7 +11,7 @@ SHARE="$HOME/.local/share"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-echo "=== Midcentury Dark - Dotfiles Installer ==="
+echo "=== Gruber Darker - Dotfiles Installer ==="
 echo ""
 
 if [ "$(id -u)" -eq 0 ]; then
