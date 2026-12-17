@@ -3,13 +3,13 @@ theme:
   dark: gruber-darker
 colorBlindMode: false
 symbolPreset: nerd
-# pi-superpowers-plus 0.4.1 (last release, Feb 2026) ships pi-era extensions that import
-# @mariozechner/pi-tui, which omp dropped. omp's own todo and task tools cover them;
-# the plugin's skills keep loading.
-disabledExtensions:
-  - extension-module:plan-tracker
-  - extension-module:workflow-monitor
-  - extension-module:subagent
+# Superpowers skills straight from obra/superpowers (submodule in vendor/, linked here by
+# stow). using-superpowers forces a skill call before every reply; omp already lists skills.
+skills:
+  customDirectories:
+    - ~/.omp/agent/superpowers-skills
+  ignoredSkills:
+    - using-superpowers
 statusLine:
   preset: custom
   separator: pipe

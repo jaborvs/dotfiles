@@ -321,12 +321,14 @@ if [ "$mode" = "deps" ] || [ "$mode" = "all" ]; then
     "$BIN/uv" tool install git-review==2.5.0
     "$BIN/uv" tool install trafilatura==2.2.0
 
-    # omp (self-updating binary) and its plugins.
+    # omp (self-updating binary). The superpowers skills come from the vendor/ submodule.
     if [ ! -x "$BIN/omp" ]; then
         curl -fsSL https://omp.sh/install | sh -s -- --binary
     fi
-    "$BIN/omp" plugin install pi-superpowers-plus superpowers || \
-        echo "WARNING: omp plugin install failed; retry with: omp plugin install pi-superpowers-plus superpowers"
+    # pi-superpowers-plus no longer loads in omp; drop it from machines that still have it.
+    if "$BIN/omp" plugin list 2>/dev/null | grep -q pi-superpowers-plus; then
+        "$BIN/omp" plugin uninstall pi-superpowers-plus
+    fi
 
     # context-mode MCP server (omp's mcp.json points at ~/.local/bin/context-mode).
     if [ ! -x "$BIN/context-mode" ]; then
@@ -354,9 +356,10 @@ if [ "$mode" = "deploy" ] || [ "$mode" = "all" ]; then
         exit 1
     fi
 
-    # The foot, omp and Obsidian themes live in their own public repos, as submodules.
+    # The themes live in their own public repos, and the superpowers skills in obra/superpowers,
+    # all as submodules.
     git -C "$SCRIPT_DIR" submodule update --init
-    echo "    Fetched theme submodules"
+    echo "    Fetched submodules"
 
     # stow refuses to replace real files: move anything in the way to a dated backup.
     BACKUP_DIR="$HOME/.dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
