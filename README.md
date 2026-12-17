@@ -40,7 +40,7 @@ Critical alerts and the terminal use muted tones in the same spirit, such as `#c
 ## Install
 
 ```bash
-git clone https://github.com/jaborvs/dotfiles.git ~/Documents/personal/repositories/dotfiles
+git clone --recurse-submodules https://github.com/jaborvs/dotfiles.git ~/Documents/personal/repositories/dotfiles
 cd ~/Documents/personal/repositories/dotfiles
 ./install.sh
 ```
@@ -55,7 +55,7 @@ Run it as your normal user. It calls `sudo` where it needs to, and every step ca
 
 The dependencies are apt packages, the Chrome, Tailscale, NodeSource and HashiCorp apt repos, a few snaps, swaylock-effects and Oh My Zsh. Neovim, LuaLS, StyLua, shfmt, tree-sitter, uv, omp and context-mode go to `~/.local`. Every download is pinned to a version and checked against its SHA-256. totp is cloned into `../totp` and installed with its own `install.sh --link`, which also brings age-plugin-fido2-hmac.
 
-Deploying links everything under `home/` into `~` with [GNU Stow](https://www.gnu.org/software/stow/), file by file (`--no-folding`). Files already in the way are moved to `~/.dotfiles-backup-<date>/` first. Then it applies the GTK theme and enables the filter-chain user service.
+Deploying first fetches the theme submodules under `themes/`: [gruber-darker-foot](https://github.com/jaborvs/gruber-darker-foot), [gruber-darker-omp](https://github.com/jaborvs/gruber-darker-omp) and [gruber-minimal-obsidian](https://github.com/jaborvs/gruber-minimal-obsidian). Then it links everything under `home/` into `~` with [GNU Stow](https://www.gnu.org/software/stow/), file by file (`--no-folding`). The foot and omp themes are symlinks into the submodules. Files already in the way are moved to `~/.dotfiles-backup-<date>/` first. Then it copies the Obsidian theme into each vault under `~/Vaults/`, applies the GTK theme and enables the filter-chain user service.
 
 ## Layout
 

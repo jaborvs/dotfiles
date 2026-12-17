@@ -354,6 +354,10 @@ if [ "$mode" = "deploy" ] || [ "$mode" = "all" ]; then
         exit 1
     fi
 
+    # The foot, omp and Obsidian themes live in their own public repos, as submodules.
+    git -C "$SCRIPT_DIR" submodule update --init
+    echo "    Fetched theme submodules"
+
     # stow refuses to replace real files: move anything in the way to a dated backup.
     BACKUP_DIR="$HOME/.dotfiles-backup-$(date +%Y%m%d-%H%M%S)"
     moved=0
@@ -367,7 +371,7 @@ if [ "$mode" = "deploy" ] || [ "$mode" = "all" ]; then
             mv "$dest" "$BACKUP_DIR/$rel"
             moved=$((moved + 1))
         fi
-    done < <(cd "$SCRIPT_DIR/home" && find . -type f -printf '%P\0')
+    done < <(cd "$SCRIPT_DIR/home" && find . \( -type f -o -type l \) -printf '%P\0')
     if [ "$moved" -gt 0 ]; then
         echo "    Moved $moved existing file(s) to $BACKUP_DIR"
     fi
@@ -385,6 +389,15 @@ if [ "$mode" = "deploy" ] || [ "$mode" = "all" ]; then
         cp "$WALLPAPER_SRC" "$WALLPAPER_DEST"
         echo "    Deployed wallpaper to ~/Pictures/wallpapers/"
     fi
+
+    # --- Obsidian theme: a copy per vault, so synced devices get it too ---
+    OBSIDIAN_THEME="${SCRIPT_DIR}/themes/gruber-minimal-obsidian"
+    for vault in "$HOME"/Vaults/*/; do
+        [ -d "${vault}.obsidian" ] || continue
+        mkdir -p "${vault}.obsidian/themes/Gruber Minimal"
+        cp "$OBSIDIAN_THEME"/{theme.css,manifest.json} "${vault}.obsidian/themes/Gruber Minimal/"
+        echo "    Copied the Obsidian theme into ${vault}"
+    done
 
     # --- GTK theme (pavucontrol, Files, blueman, file dialogs) ---
     if command -v gsettings &>/dev/null && [ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then

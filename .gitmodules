@@ -1,0 +1,9 @@
+[submodule "themes/gruber-darker-foot"]
+	path = themes/gruber-darker-foot
+	url = https://github.com/jaborvs/gruber-darker-foot.git
+[submodule "themes/gruber-darker-omp"]
+	path = themes/gruber-darker-omp
+	url = https://github.com/jaborvs/gruber-darker-omp.git
+[submodule "themes/gruber-minimal-obsidian"]
+	path = themes/gruber-minimal-obsidian
+	url = https://github.com/jaborvs/gruber-minimal-obsidian.git
