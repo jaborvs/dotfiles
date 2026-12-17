@@ -45,9 +45,9 @@ composer:
 defaultThinkingLevel: medium
 hideThinkingBlock: true
 modelRoles:
-  default: anthropic/claude-opus-5-5:high
   # Fast subagents (scout, sonic) and prewalk use smol; unset, they fell back to Opus.
-  smol: anthropic/claude-haiku-5-5
+  smol: openrouter/anthropic/claude-haiku-5.5
+  default: openrouter/anthropic/claude-opus-5.5
 tools:
   approvalMode: always-ask
   artifactSpillThreshold: 20
