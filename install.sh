@@ -233,24 +233,6 @@ if [ "$mode" = "deps" ] || [ "$mode" = "all" ]; then
     install_omz_plugin "zsh-autosuggestions" "https://github.com/zsh-users/zsh-autosuggestions"
     install_omz_plugin "zsh-syntax-highlighting" "https://github.com/zsh-users/zsh-syntax-highlighting"
 
-    # --- subnixr/minimal theme ---
-    THEME_DIR="${ZSH_CUSTOM}/themes/minimal"
-    if [ ! -d "$THEME_DIR" ]; then
-        echo ">>> Installing subnixr/minimal theme..."
-        git clone --depth=1 https://github.com/subnixr/minimal.git "$THEME_DIR" || \
-            echo "WARNING: Failed to install subnixr/minimal theme, skipping."
-    else
-        echo ">>> subnixr/minimal theme already installed, skipping."
-    fi
-    if [ -f "${THEME_DIR}/minimal.zsh" ] && [ ! -f "${ZSH_CUSTOM}/themes/minimal.zsh-theme" ]; then
-        ln -sf "${THEME_DIR}/minimal.zsh" "${ZSH_CUSTOM}/themes/minimal.zsh-theme"
-    fi
-    # Gruber Darker grey: swap the theme's hardcoded 256-colour grey (244) for
-    # colour 8, which foot maps to the palette's #565f73.
-    if [ -f "${THEME_DIR}/minimal.zsh" ]; then
-        sed -i 's/38;5;244m/38;5;8m/g' "${THEME_DIR}/minimal.zsh"
-    fi
-
     # --- Flathub remote (optional, skip on failure) ---
     echo ">>> Setting up Flathub..."
     $SUDO flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo || \
@@ -388,6 +370,15 @@ if [ "$mode" = "deploy" ] || [ "$mode" = "all" ]; then
     # cannot write their state (sessions, caches, databases) into the repo.
     stow --no-folding --restow -d "$SCRIPT_DIR" -t "$HOME" home
     echo "    Linked home/ into ~"
+
+    # --- zsh prompt: the minimal theme from the gruber-darker-minimal submodule ---
+    # Linked here rather than through home/, so stow never creates ~/.oh-my-zsh
+    # before the Oh My Zsh installer runs (it refuses an existing directory).
+    OMZ_THEMES="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes"
+    if [ -d "$OMZ_THEMES" ]; then
+        ln -sfn "${SCRIPT_DIR}/themes/gruber-darker-minimal/minimal.zsh" "${OMZ_THEMES}/minimal.zsh-theme"
+        echo "    Linked the minimal zsh theme into ${OMZ_THEMES}"
+    fi
 
     # --- Wallpaper ---
     WALLPAPER_SRC="${SCRIPT_DIR}/images/icarus.png"

@@ -4,10 +4,8 @@
 export ZSH="$HOME/.oh-my-zsh"
 
 # Set name of the theme to load.
+# minimal, from the gruber-darker-minimal submodule (linked by install.sh)
 ZSH_THEME="minimal"
-
-# Gruber Darker accent: yellow λ and clean git branch (errors stay red)
-MNML_OK_COLOR=3
 
 # Stop Oh My Zsh from setting terminal title (user@host: path is too long)
 DISABLE_AUTO_TITLE="true"

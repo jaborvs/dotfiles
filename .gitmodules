@@ -25,3 +25,6 @@
 [submodule "vendor/superpowers"]
 	path = vendor/superpowers
 	url = https://github.com/obra/superpowers.git
+[submodule "themes/gruber-darker-minimal"]
+	path = themes/gruber-darker-minimal
+	url = https://github.com/jaborvs/gruber-darker-minimal.git
