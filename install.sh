@@ -245,6 +245,11 @@ if [ "$mode" = "deps" ] || [ "$mode" = "all" ]; then
     if [ -f "${THEME_DIR}/minimal.zsh" ] && [ ! -f "${ZSH_CUSTOM}/themes/minimal.zsh-theme" ]; then
         ln -sf "${THEME_DIR}/minimal.zsh" "${ZSH_CUSTOM}/themes/minimal.zsh-theme"
     fi
+    # Gruber Darker grey: swap the theme's hardcoded 256-colour grey (244) for
+    # colour 8, which foot maps to the palette's #565f73.
+    if [ -f "${THEME_DIR}/minimal.zsh" ]; then
+        sed -i 's/38;5;244m/38;5;8m/g' "${THEME_DIR}/minimal.zsh"
+    fi
 
     # --- Flathub remote (optional, skip on failure) ---
     echo ">>> Setting up Flathub..."
