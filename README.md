@@ -81,4 +81,7 @@ OpenDev gets its own passphrase-protected key for now. `review.opendev.org` runs
 
 ## License
 
-MIT, see [LICENSE](LICENSE). One part is excluded: the humanizer skill in `home/.omp/agent/skills/humanizer` keeps its own MIT license, copyright Siqi Chen.
+MIT, see [LICENSE](LICENSE). Two parts are excluded:
+
+- The humanizer skill in `home/.omp/agent/skills/humanizer` keeps its own MIT license, copyright Siqi Chen.
+- The wallpaper `images/icarus.png` is built on an Icarus drawing by an unknown artist, which is not covered by this license. The Circle of Friends symbol in it is a trademark of Canonical Ltd.

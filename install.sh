@@ -385,8 +385,8 @@ if [ "$mode" = "deploy" ] || [ "$mode" = "all" ]; then
     echo "    Linked home/ into ~"
 
     # --- Wallpaper ---
-    WALLPAPER_SRC="${SCRIPT_DIR}/images/gruber-darker-pills.png"
-    WALLPAPER_DEST="$HOME/Pictures/wallpapers/gruber-darker-pills.png"
+    WALLPAPER_SRC="${SCRIPT_DIR}/images/icarus.png"
+    WALLPAPER_DEST="$HOME/Pictures/wallpapers/icarus.png"
     if [ -f "$WALLPAPER_SRC" ]; then
         mkdir -p "$HOME/Pictures/wallpapers"
         cp "$WALLPAPER_SRC" "$WALLPAPER_DEST"

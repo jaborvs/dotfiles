@@ -15,7 +15,7 @@ include ~/.config/sway/keybinds
 ### Output ####################################################################
 
 # Wallpaper
-output * bg ~/Pictures/wallpapers/gruber-darker-pills.png fill
+output * bg ~/Pictures/wallpapers/icarus.png fill
 
 # Monitor layout: AOC (HDMI-A-1) centered above Asus (DP-1)
 # Asus XG27ACS: 2560x1440 at bottom
