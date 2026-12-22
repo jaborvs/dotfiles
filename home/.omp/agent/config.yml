@@ -53,13 +53,29 @@ display:
 composer:
   shape: field
 defaultThinkingLevel: medium
-hideThinkingBlock: true
+hideThinkingBlock: false
+# Model routing, also written down in AGENTS.md (keep both in sync):
+# Opus 5.6 for the main session and hard thinking, Sonnet 5.6 for routine work,
+# Haiku 5.5 for fast lookups and background captions.
 modelRoles:
-  # Fast subagents (scout, sonic) and prewalk use smol; unset, they fell back to Opus.
-  smol: openrouter/anthropic/claude-haiku-5.5
-  default: openrouter/anthropic/claude-opus-5.5:medium
+  default: anthropic/claude-opus-5-6:medium
+  # Deep reasoning: advisor, reviewer agent (@slow) and plan mode.
+  slow: anthropic/claude-opus-5-6:high
+  plan: anthropic/claude-opus-5-6:high
+  # Routine work: generic task subagents and commit messages.
+  task: anthropic/claude-sonnet-5-6:medium
+  commit: anthropic/claude-sonnet-5-6:low
+  # Fast subagents (scout, sonic), prewalk, and through them tiny (titles) and memory.
+  smol: anthropic/claude-haiku-5-5:low
+# Ctrl+P cycles Haiku, Sonnet, Opus medium and Opus high in the main session.
+cycleOrder:
+  - smol
+  - task
+  - default
+  - slow
 tools:
-  approvalMode: always-ask
+  # Edits run without asking; shell commands and other exec tools still ask.
+  approvalMode: write
   artifactSpillThreshold: 20
   # Spilled output keeps 4 KB of head and 8 KB of tail inline, not 20 + 20 KB.
   artifactTailBytes: 8
@@ -73,6 +89,9 @@ vault:
   enabled: false
 task:
   softRequestBudget: 40
+  # The bundled task agent has no model of its own and ran on the parent's Opus.
+  agentModelOverrides:
+    task: "@task"
 compaction:
   # Every request rereads the whole history; compact before it reaches 200K.
   thresholdTokens: 120000
