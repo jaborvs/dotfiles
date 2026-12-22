@@ -1,6 +1,6 @@
 # How we work
 
-Stable rules for every project. Keep this file under 200 lines. Project state never goes here: it goes in the project's `.omp/STATE.md`.
+Stable rules for every project. Keep this file under 200 lines. Project state never goes here: it goes in the project's `.omp/STATE.md`, unless the project's `AGENTS.md` names another place. In that case, use that place wherever this file says `.omp/STATE.md`.
 
 ## One task per session
 
@@ -39,4 +39,4 @@ The routing lives in `~/.omp/agent/config.yml` (`modelRoles`, `task.agentModelOv
 
 ## Approval
 
-`tools.approvalMode` is `write`: edits run without asking, shell commands and other exec tools still ask. Keep each command readable on its own, so the user can judge it before approving.
+`tools.approvalMode` is `write`: edits run without asking, shell commands and other exec tools still ask. On dalinar it is `always-ask`, so edits ask too. Keep each command readable on its own, so the user can judge it before approving.
