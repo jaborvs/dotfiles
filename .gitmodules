@@ -28,3 +28,6 @@
 [submodule "themes/gruber-darker-minimal"]
 	path = themes/gruber-darker-minimal
 	url = https://github.com/jaborvs/gruber-darker-minimal.git
+[submodule "themes/gruber-darker-paseo"]
+	path = themes/gruber-darker-paseo
+	url = https://github.com/jaborvs/gruber-darker-paseo.git
